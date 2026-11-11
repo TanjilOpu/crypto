@@ -1,3 +1,8 @@
+# Number Theory Practice: 
+## https://github.com/mnp-club/Number_Theory_and_Cryptography_Workshop
+## http://www.crypto-uni.lu/jscoron/cours/mscrypto/tpcc1.pdf 
+
+
 # Steganography Online
 Since I wanted to look into steganography for some time, this is a small project dedicated to steganography.
 
