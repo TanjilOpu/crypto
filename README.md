@@ -1,6 +1,7 @@
 # Number Theory Practice: 
 ## https://github.com/mnp-club/Number_Theory_and_Cryptography_Workshop
 ## http://www.crypto-uni.lu/jscoron/cours/mscrypto/tpcc1.pdf 
+## https://studenttoolsng.com/tutorial/number-theory-algorithms-in-python-gcd-sieve-rsa
 
 
 # Steganography Online
