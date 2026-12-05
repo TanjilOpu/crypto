@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICT 4105 – Classical Cipher Visualizer | MBSTU</title>
+<title>Classical Cipher Lab | MBSTU</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* ─── Tokens ─── */
@@ -427,38 +427,110 @@ footer{
   position:relative;z-index:5;
 }
 footer span{color:var(--crimson)}
+
+/* ── Refreshed interface ── */
+:root{
+  --bg:#f4f6fa;--surface:#fff;--surface2:#f7f9fc;--surface3:#edf2f7;
+  --border:#e2e8f0;--text:#172338;--muted:#718096;
+  --crimson:#3156a6;--crimson-dark:#203d7d;--crimson-light:#5278cf;
+  --crimson-glow:rgba(49,86,166,.15);--gold:#d28b36;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;--serif:'Inter',sans-serif;
+}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(76,116,194,.09),transparent 32rem),var(--bg);color:var(--text);font-family:var(--sans)}
+.site-header{padding:2.4rem 2rem 2rem;background:#142342;color:#fff;border:0}
+.header-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:1.35rem}
+.brand-mark{flex:0 0 64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#5d7fca,#3156a6);color:white;font-size:1.55rem;font-weight:800;letter-spacing:-.08em;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.brand-mark span{color:#f1b65e}.header-copy{flex:1}
+.course-badge{display:inline-block;margin:0 0 .65rem;padding:0;border:0;box-shadow:none;animation:none;color:#a9c1f4;font-size:.68rem;letter-spacing:.16em}
+.course-badge span{color:#e4ad5d;padding:0 .3rem}
+h1{font-family:var(--sans);font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;letter-spacing:-.055em;font-weight:750;color:white;background:none;-webkit-text-fill-color:initial}
+h1 em{font-style:normal;color:#f1b65e}.header-sub{color:#b7c4da;font-size:.92rem;margin-top:.65rem}
+.header-meta{align-self:flex-start;margin-top:.45rem;display:flex;align-items:center;gap:.55rem;color:#bdc9dc;font:600 .65rem var(--mono);letter-spacing:.08em;white-space:nowrap}
+.meta-dot{width:7px;height:7px;border-radius:50%;background:#72c59b}
+.main-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 5px 18px rgba(28,45,75,.04)}
+.nav-inner{max-width:1160px;margin:0 auto;padding:0 1.5rem;gap:.5rem}
+.nav-btn{display:flex;align-items:center;gap:.65rem;padding:1rem 1.25rem;border:0;border-bottom:3px solid transparent;color:#77849a;font:600 .84rem var(--sans);letter-spacing:0}
+.nav-btn::after{display:none}.nav-btn:hover{color:var(--crimson)}.nav-btn.active{color:var(--crimson);border-bottom-color:var(--crimson)}
+.nav-index{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#eef2f9;color:#7284a4;font:700 .65rem var(--mono)}
+.nav-btn.active .nav-index{background:#e7edfb;color:var(--crimson)}
+main{max-width:1160px;padding:2rem 1.5rem 4rem}
+.cipher-panel.active{animation:fadeIn .3s ease}
+.cipher-hero{border:1px solid #dce5f5;border-radius:18px;background:linear-gradient(115deg,#fff 0%,#f1f5fd 100%);padding:1.65rem 1.8rem;margin-bottom:1.35rem;box-shadow:0 8px 24px rgba(32,61,125,.045)}
+.cipher-hero::after{right:2rem;color:rgba(49,86,166,.08);font-size:5.6rem}
+.cipher-hero-title{color:#172c50;font-size:1.65rem;font-weight:750;letter-spacing:-.04em}
+.cipher-hero-sub{color:#6b7890;font-size:.9rem;max-width:620px}
+.info-pills{gap:.55rem;margin-bottom:1.5rem}
+.pill{border-radius:100px;padding:.38rem .75rem;font:600 .68rem var(--mono);letter-spacing:0}
+.pill-red{border-color:#d9e2f4;color:#3156a6;background:#edf2fc}.pill-gold{border-color:#f0dfc6;color:#a96d25;background:#fff8ee}.pill-green{border-color:#cce8d8;color:#37805a;background:#effaf3}
+.tab-bar{border-bottom:1px solid var(--border);gap:.4rem;margin-bottom:1.25rem}
+.tab{padding:.8rem 1rem;color:#8792a5;font:600 .78rem var(--sans);border-bottom:2px solid transparent}
+.tab.active{color:var(--crimson);border-bottom-color:var(--crimson)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.15rem;box-shadow:0 5px 18px rgba(27,45,78,.035)}
+.card::before{display:none}.card-title{color:#405779;font:700 .74rem var(--mono);letter-spacing:.075em;margin-bottom:1.1rem}
+.acc-header{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.15rem;color:#263750;font-weight:600}
+.acc-header:hover{background:#f8faff}.acc-header .chevron{color:var(--crimson)}
+.acc-body{background:#fff;border-color:var(--border);border-radius:0 0 10px 10px}
+.acc-content{color:#526176;font-size:.88rem}.acc-content h4{color:#3156a6}
+.acc-content .formula{background:#f3f6fc;border:1px solid #e0e8f6;color:#3156a6;border-radius:8px}
+.field-label{color:#64748b;font:700 .68rem var(--mono)}
+input[type=text],input[type=number],textarea,select{background:#fbfcfe;border:1px solid #dce3ed;border-radius:8px;color:#23334d;padding:.78rem .9rem;font-family:var(--mono)}
+input:focus,textarea:focus,select:focus{border-color:#6b8bd0;box-shadow:0 0 0 3px rgba(49,86,166,.1)}
+textarea{min-height:100px}
+.btn{border-radius:8px;padding:.72rem 1.15rem;font:700 .75rem var(--sans);letter-spacing:.01em}
+.btn-primary{background:#3156a6;box-shadow:0 5px 12px rgba(49,86,166,.18)}
+.btn-primary:hover{background:#24478f;box-shadow:0 8px 18px rgba(49,86,166,.23)}
+.btn-secondary{border:1px solid #d7e0ed;color:#53647e;background:#fff}
+.btn-secondary:hover{border-color:#8da5d5;color:#3156a6;background:#f7f9fe}
+.btn-gold{background:#e8ad5b;color:#34230e}
+.output-box,.step-log{background:#f7f9fc;border:1px solid #e1e7f0;border-radius:9px;color:#3156a6}
+.output-box{padding:1rem;min-height:74px}
+.output-box .copy-btn{background:#fff;border:1px solid #dce4ef;color:#64748b;border-radius:5px}
+.output-box .copy-btn:hover{color:#3156a6;border-color:#9db1d9}
+.alpha-cell{background:#f7f9fc;border-color:#e1e7f0;border-radius:6px}.alpha-cell .cipher{color:#3156a6}
+.alpha-cell.highlight{background:#e7edfb;border-color:#7895d2;box-shadow:0 4px 12px rgba(49,86,166,.12)}
+.pf-cell{background:#f5f7fb;border-color:#e0e6ef;border-radius:7px;color:#243653}
+.pf-cell.key-cell{background:linear-gradient(145deg,#3156a6,#5278cf);border-color:#5278cf}
+.pf-cell.highlight{background:#e8ad5b;color:#34230e;box-shadow:0 0 14px rgba(210,139,54,.25)}
+.matrix-cell{background:#f0f4fb;border-color:#dce5f2;color:#3156a6;border-radius:7px}
+.matrix-cell.active{background:#3156a6;border-color:#3156a6;color:white;box-shadow:0 0 10px rgba(49,86,166,.15)}
+.step-entry{border-left-color:#9aadd4}.step-entry .step-idx{color:#3156a6}.step-entry .step-arrow{color:#c58a3d}.step-entry .step-cipher{color:#243653}
+footer.site-footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;padding:1.5rem;border-top:1px solid var(--border);color:#8490a3;font:600 .65rem var(--mono);letter-spacing:.04em}
+footer.site-footer span:first-child{color:#3156a6}
+@media(max-width:700px){
+ .site-header{padding:1.6rem 1.1rem}.header-inner{align-items:flex-start;gap:.9rem}
+ .brand-mark{flex-basis:48px;height:48px;border-radius:13px;font-size:1.2rem}
+ .header-meta{display:none}main{padding:1.3rem 1rem 3rem}
+ .cipher-hero{padding:1.3rem}.cipher-hero::after{right:.8rem;font-size:3.6rem}
+ .nav-inner{padding:0 .5rem;gap:0}.nav-btn{padding:.85rem .85rem;font-size:.78rem}
+ .nav-index{width:20px;height:20px}.card{padding:1rem}
+ footer.site-footer{flex-direction:column;align-items:center;gap:.45rem}
+}
+
 </style>
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="particle-field" id="particles"></div>
+
 
 <!-- ─── HEADER ─── -->
-<header>
+<header class="site-header">
   <div class="header-inner">
-    <div>
-      <div class="course-badge">ICT 4105 · Cryptography & Cyber Law · MBSTU</div>
-      <h1>Classical Cipher Visualizer</h1>
-      <p class="header-sub">Dept. of ICT &nbsp;·&nbsp; Mawlana Bhashani Science and Technology University</p>
+    <div class="brand-mark">C<span>·</span>L</div>
+    <div class="header-copy">
+      <div class="course-badge">ICT 4115 <span> / </span> CRYPTOGRAPHY & CYBER LAW</div>
+      <h1>Classical Cipher <em>Lab</em></h1>
+      <p class="header-sub">Explore, encrypt and decrypt with three foundational cryptographic algorithms.</p>
     </div>
-    <div class="teacher-card">
-      <div style="color:var(--text);font-weight:600;margin-bottom:.2rem">Course Teacher</div>
-      <div>Prof. Dr. Ziaur Rahman</div>
-      <div><a href="https://rahmanziaur.github.io/" target="_blank">rahmanziaur.github.io ↗</a></div>
-      <div style="margin-top:.3rem;font-size:.7rem">Dept. of ICT, MBSTU</div>
-    </div>
+    <div class="header-meta"><span class="meta-dot"></span><span>MBSTU · DEPT. OF ICT</span></div>
   </div>
 </header>
 
-<!-- ─── NAV ─── -->
-<nav>
+<!-- Primary navigation -->
+<nav class="main-nav">
   <div class="nav-inner">
-    <button class="nav-btn active" data-panel="caesar" data-num="01" onclick="switchPanel('caesar',this)">Caesar</button>
-    <button class="nav-btn" data-panel="mono" data-num="02" onclick="switchPanel('mono',this)">Monoalphabetic</button>
-    <button class="nav-btn" data-panel="affine" data-num="03" onclick="switchPanel('affine',this)">Affine</button>
-    <button class="nav-btn" data-panel="playfair" data-num="04" onclick="switchPanel('playfair',this)">Playfair</button>
-    <button class="nav-btn" data-panel="hill" data-num="05" onclick="switchPanel('hill',this)">Hill</button>
+    <button class="nav-btn active" data-panel="affine" onclick="switchPanel('affine',this)"><span class="nav-index">01</span><span>Affine</span></button>
+    <button class="nav-btn" data-panel="hill" onclick="switchPanel('hill',this)"><span class="nav-index">02</span><span>Hill</span></button>
+    <button class="nav-btn" data-panel="playfair" onclick="switchPanel('playfair',this)"><span class="nav-index">03</span><span>Playfair</span></button>
   </div>
 </nav>
 
@@ -467,260 +539,7 @@ footer span{color:var(--crimson)}
 <!-- ═══════════════════════════════════════
      CAESAR CIPHER
 ════════════════════════════════════════ -->
-<section class="cipher-panel active" id="caesar">
-  <div class="cipher-hero" data-symbol="A→D">
-    <div class="cipher-hero-title">Caesar Cipher</div>
-    <div class="cipher-hero-sub">The oldest and simplest substitution cipher — shift every letter by a fixed number.</div>
-  </div>
-
-  <div class="info-pills">
-    <span class="pill pill-gold">Type: Substitution</span>
-    <span class="pill pill-red">Key Space: 25</span>
-    <span class="pill pill-green">Historical Origin: ~58 BC</span>
-  </div>
-
-  <div class="tab-bar">
-    <button class="tab active" onclick="switchTab(this,'caesar-tutorial')">📖 Tutorial</button>
-    <button class="tab" onclick="switchTab(this,'caesar-lab')">🔬 Lab</button>
-    <button class="tab" onclick="switchTab(this,'caesar-analysis')">🔓 Cryptanalysis</button>
-  </div>
-
-  <div class="tab-content active" id="caesar-tutorial">
-    <div class="accordion">
-      <button class="acc-header" onclick="toggleAcc(this)"><span>What is Caesar Cipher?</span><span class="chevron">▼</span></button>
-      <div class="acc-body">
-        <div class="acc-content">
-          <p>The Caesar Cipher is named after Julius Caesar, who reportedly used it to protect military communications. It's a <strong>monoalphabetic substitution cipher</strong> where each letter in the plaintext is shifted a fixed number of positions down the alphabet.</p>
-          <h4>Encryption Formula</h4>
-          <div class="formula">E(x) = (x + k) mod 26</div>
-          <h4>Decryption Formula</h4>
-          <div class="formula">D(x) = (x − k + 26) mod 26</div>
-          <p>Where <code>x</code> is the letter's position (A=0, B=1, … Z=25) and <code>k</code> is the shift key.</p>
-          <h4>Example (k=3)</h4>
-          <p>Plain: &nbsp;<strong>HELLO</strong> → H(7)+3=K, E(4)+3=H, L(11)+3=O, L(11)+3=O, O(14)+3=R</p>
-          <p>Cipher: <strong>KHOOR</strong></p>
-        </div>
-      </div>
-    </div>
-    <div class="accordion">
-      <button class="acc-header" onclick="toggleAcc(this)"><span>How It Works — Step by Step</span><span class="chevron">▼</span></button>
-      <div class="acc-body">
-        <div class="acc-content">
-          <ul>
-            <li>Convert each plaintext letter to its numeric value (A=0 … Z=25).</li>
-            <li>Add the key shift <em>k</em> to the number.</li>
-            <li>Take the result modulo 26 to wrap around the alphabet.</li>
-            <li>Convert back to a letter — that is the ciphertext letter.</li>
-            <li>Non-alphabetic characters (spaces, punctuation) are usually left unchanged.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="accordion">
-      <button class="acc-header" onclick="toggleAcc(this)"><span>🔓 Cryptanalysis & How to Break It</span><span class="chevron">▼</span></button>
-      <div class="acc-body">
-        <div class="acc-content">
-          <h4>Brute Force Attack</h4>
-          <p>Since there are only 25 possible keys (k=1 to 25), an attacker can try all 25 shifts and pick the one that produces readable English. This takes seconds by hand or microseconds by computer.</p>
-          <h4>Frequency Analysis</h4>
-          <p>In English, 'E' is the most frequent letter (~13%), followed by T, A, O, I, N. If we find the most common letter in ciphertext, it is likely 'E', giving us the shift.</p>
-          <h4>Difficulties & Weaknesses</h4>
-          <ul>
-            <li>Tiny key space (only 25 keys) — trivially brutable.</li>
-            <li>Letter frequency distribution is preserved — statistical attacks always succeed.</li>
-            <li>No diffusion — knowing one letter reveals all others.</li>
-          </ul>
-          <h4>Historical Note</h4>
-          <p>Al-Kindi (~9th century) developed frequency analysis as a method to crack monoalphabetic substitution ciphers, including Caesar. His "Manuscript on Deciphering Cryptographic Messages" is considered the earliest work on cryptanalysis.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="tab-content" id="caesar-lab">
-    <div class="card">
-      <div class="card-title"><span class="icon">⚙</span> Encrypt / Decrypt</div>
-      <div class="interact-grid">
-        <div>
-          <div class="input-group">
-            <label class="field-label">Plaintext / Ciphertext</label>
-            <textarea id="c-input" placeholder="Enter text here…" oninput="caesarUpdate()">HELLO WORLD</textarea>
-          </div>
-          <div class="input-group">
-            <label class="field-label">Shift Key (1–25)</label>
-            <input type="number" id="c-key" value="3" min="1" max="25" oninput="caesarUpdate()">
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="caesarEncrypt()">Encrypt ▶</button>
-            <button class="btn btn-secondary" onclick="caesarDecrypt()">◀ Decrypt</button>
-            <button class="btn btn-gold" onclick="caesarBrute()">Brute Force 🔓</button>
-          </div>
-        </div>
-        <div>
-          <div class="input-group">
-            <label class="field-label">Output</label>
-            <div class="output-box" id="c-output">
-              <button class="copy-btn" onclick="copyText('c-output')">copy</button>
-              <span id="c-output-text">KHOOR ZRUOG</span>
-            </div>
-          </div>
-          <div class="input-group" style="margin-top:1rem">
-            <label class="field-label">Step-by-Step Log</label>
-            <div class="step-log" id="c-steps"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span class="icon">🗺</span> Alphabet Mapping (Shift = <span id="c-shift-display">3</span>)</div>
-      <div class="alpha-visual" id="c-alpha-viz"></div>
-    </div>
-    <div class="card" id="c-brute-card" style="display:none">
-      <div class="card-title"><span class="icon">🔓</span> Brute Force Results</div>
-      <div id="c-brute-results" style="font-family:var(--mono);font-size:.78rem;max-height:300px;overflow-y:auto;line-height:1.9"></div>
-    </div>
-  </div>
-
-  <div class="tab-content" id="caesar-analysis">
-    <div class="card">
-      <div class="card-title"><span class="icon">📊</span> Frequency Analysis</div>
-      <div class="input-group">
-        <label class="field-label">Ciphertext to Analyse</label>
-        <textarea id="c-freq-input" placeholder="Paste ciphertext here…"></textarea>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="caesarFreqAnalysis()">Analyse Frequency</button>
-      </div>
-      <div id="c-freq-result" style="margin-top:1rem"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     MONOALPHABETIC CIPHER
-════════════════════════════════════════ -->
-<section class="cipher-panel" id="mono">
-  <div class="cipher-hero" data-symbol="A↔Q">
-    <div class="cipher-hero-title">Monoalphabetic Cipher</div>
-    <div class="cipher-hero-sub">A general substitution cipher using any permutation of the alphabet as the key.</div>
-  </div>
-  <div class="info-pills">
-    <span class="pill pill-gold">Type: Substitution</span>
-    <span class="pill pill-red">Key Space: 26! ≈ 4×10²⁶</span>
-    <span class="pill pill-green">Weakness: Frequency Analysis</span>
-  </div>
-
-  <div class="tab-bar">
-    <button class="tab active" onclick="switchTab(this,'mono-tutorial')">📖 Tutorial</button>
-    <button class="tab" onclick="switchTab(this,'mono-lab')">🔬 Lab</button>
-    <button class="tab" onclick="switchTab(this,'mono-analysis')">🔓 Cryptanalysis</button>
-  </div>
-
-  <div class="tab-content active" id="mono-tutorial">
-    <div class="accordion">
-      <button class="acc-header" onclick="toggleAcc(this)"><span>What is Monoalphabetic Cipher?</span><span class="chevron">▼</span></button>
-      <div class="acc-body">
-        <div class="acc-content">
-          <p>A monoalphabetic cipher uses a <strong>fixed substitution</strong> — each letter in the plaintext is always replaced by the same ciphertext letter. The key is any permutation of the 26-letter alphabet.</p>
-          <h4>Example Key Table</h4>
-          <div class="formula">Plain : A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>Cipher: Q W E R T Y U I O P A S D F G H J K L Z X C V B N M</div>
-          <p>Using this key, 'HELLO' → 'ITSSF' (H→I, E→T, L→S, L→S, O→F)</p>
-          <h4>Key Space</h4>
-          <p>26! ≈ 4 × 10²⁶ possible keys — astronomically large for brute force.</p>
-        </div>
-      </div>
-    </div>
-    <div class="accordion">
-      <button class="acc-header" onclick="toggleAcc(this)"><span>Keyword-based Key Generation</span><span class="chevron">▼</span></button>
-      <div class="acc-body">
-        <div class="acc-content">
-          <p>Instead of memorising a random 26-letter permutation, we use a keyword:</p>
-          <ul>
-            <li>Write the keyword (removing duplicate letters).</li>
-            <li>Append the remaining letters of the alphabet in order.</li>
-            <li>This sequence becomes the cipher alphabet.</li>
-          </ul>
-          <h4>Example (keyword = "CRYPTO")</h4>
-          <div class="formula">Unique keyword: C R Y P T O<br>Remaining: A B D E F G H I J K L M N Q S U V W X Z<br>Cipher alphabet: C R Y P T O A B D E F G H I J K L M N Q S U V W X Z</div>
-        </div>
-      </div>
-    </div>
-    <div class="accordion">
-      <button class="acc-header" onclick="toggleAcc(this)"><span>🔓 Cryptanalysis & How to Break It</span><span class="chevron">▼</span></button>
-      <div class="acc-body">
-        <div class="acc-content">
-          <h4>Frequency Analysis Attack</h4>
-          <p>Despite 26! key space, the <strong>statistical structure of the language is preserved</strong>. Map the most frequent ciphertext letters to the most frequent English letters (E, T, A, O, I, N, S, H, R, D, L, U).</p>
-          <h4>Digraph & Trigraph Analysis</h4>
-          <p>Common English digraphs (TH, HE, IN, EN, NT) and trigraphs (THE, AND, ING) help further narrow down substitutions.</p>
-          <h4>Word Pattern Matching</h4>
-          <p>Short encrypted words (1-letter: A/I, 2-letter: OF/TO/IN, 3-letter: THE/AND) provide strong clues.</p>
-          <h4>Time to Break</h4>
-          <p>With ~100+ characters of ciphertext, a skilled cryptanalyst can break a monoalphabetic cipher manually in minutes. Computers do it in milliseconds.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="tab-content" id="mono-lab">
-    <div class="card">
-      <div class="card-title"><span class="icon">⚙</span> Encrypt / Decrypt</div>
-      <div class="interact-grid">
-        <div>
-          <div class="input-group">
-            <label class="field-label">Keyword (used to generate cipher alphabet)</label>
-            <input type="text" id="m-key" value="CRYPTO" placeholder="e.g. CRYPTO" oninput="monoUpdate()" maxlength="26">
-          </div>
-          <div class="input-group">
-            <label class="field-label">Plaintext / Ciphertext</label>
-            <textarea id="m-input" placeholder="Enter text…">HELLO WORLD</textarea>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="monoEncrypt()">Encrypt ▶</button>
-            <button class="btn btn-secondary" onclick="monoDecrypt()">◀ Decrypt</button>
-            <button class="btn btn-gold" onclick="monoRandomKey()">Random Key 🎲</button>
-          </div>
-        </div>
-        <div>
-          <div class="input-group">
-            <label class="field-label">Output</label>
-            <div class="output-box" id="m-output">
-              <button class="copy-btn" onclick="copyText('m-output')">copy</button>
-              <span id="m-output-text">—</span>
-            </div>
-          </div>
-          <div class="input-group" style="margin-top:1rem">
-            <label class="field-label">Steps</label>
-            <div class="step-log" id="m-steps"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span class="icon">🗺</span> Alphabet Mapping</div>
-      <div class="alpha-visual" id="m-alpha-viz"></div>
-    </div>
-  </div>
-
-  <div class="tab-content" id="mono-analysis">
-    <div class="card">
-      <div class="card-title"><span class="icon">📊</span> Frequency Analysis on Ciphertext</div>
-      <div class="input-group">
-        <label class="field-label">Ciphertext</label>
-        <textarea id="m-freq-input" placeholder="Paste monoalphabetic ciphertext…"></textarea>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="monoFreqAnalysis()">Run Frequency Analysis</button>
-      </div>
-      <div id="m-freq-result" style="margin-top:1rem"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     AFFINE CIPHER
-════════════════════════════════════════ -->
-<section class="cipher-panel" id="affine">
+<section class="cipher-panel active" id="affine">
   <div class="cipher-hero" data-symbol="ax+b">
     <div class="cipher-hero-title">Affine Cipher</div>
     <div class="cipher-hero-sub">A mathematical cipher combining multiplication and addition — a linear transformation over Z₂₆.</div>
@@ -1109,28 +928,13 @@ footer span{color:var(--crimson)}
 
 </main>
 
-<footer>
-  <div>ICT 4105 · Cryptography & Cyber Law &nbsp;·&nbsp; Dept. of ICT, MBSTU</div>
-  <div style="margin-top:.3rem">Course Teacher: <a href="https://rahmanziaur.github.io/" target="_blank" style="color:var(--crimson-light);text-decoration:none">Prof. Dr. Ziaur Rahman</a> &nbsp;·&nbsp; Built for <span>educational purposes</span></div>
+<footer class="site-footer">
+  <span>CLASSICAL CIPHER LAB</span>
+  <span>ICT 4115 · Mawlana Bhashani Science and Technology University</span>
+  <span>For educational use</span>
 </footer>
 
 <script>
-/* ═══════════════════════════════════
-   PARTICLES
-═══════════════════════════════════ */
-(function(){
-  const field=document.getElementById('particles');
-  for(let i=0;i<35;i++){
-    const p=document.createElement('div');
-    p.className='particle';
-    p.style.left=Math.random()*100+'vw';
-    p.style.animationDuration=(8+Math.random()*20)+'s';
-    p.style.animationDelay=(Math.random()*20)+'s';
-    p.style.width=p.style.height=(1+Math.random()*2)+'px';
-    field.appendChild(p);
-  }
-})();
-
 /* ═══════════════════════════════════
    NAV / PANEL / TAB HELPERS
 ═══════════════════════════════════ */
@@ -1295,10 +1099,6 @@ function caesarFreqAnalysis(){
   document.getElementById('c-freq-result').innerHTML+=`<div style="margin-top:.8rem;font-family:var(--mono);font-size:.78rem;color:var(--crimson-light)">Most common letter: ${top} → Probable shift: <strong>${probShift}</strong> (assumes ${top}→E)</div>`;
 }
 
-// init
-caesarUpdate();
-setTimeout(()=>caesarEncrypt(),100);
-
 /* ═══════════════════════════════════
    MONOALPHABETIC CIPHER
 ═══════════════════════════════════ */
@@ -1370,7 +1170,6 @@ function monoFreqAnalysis(){
   html+=`</div>`;
   document.getElementById('m-freq-result').innerHTML=html;
 }
-monoUpdate();
 
 /* ═══════════════════════════════════
    AFFINE CIPHER
